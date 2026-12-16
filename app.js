@@ -16,36 +16,7 @@ const PRECO = {
 
 let data = JSON.parse(localStorage.getItem(STORAGE_KEY));
 if(!data || data.length===0){
-  data = [
-    {id:1,nome:'Paginação Infinita na Listagem de Anúncios',desc:'Carregamento contínuo de anúncios ao rolar a página, sem necessidade de clicar em "Próximo".',prazo:14,complexidade:'medio',preco:PRECO.medio,sel:false},
-    {id:2,nome:'Filtros Avançados com URL State',desc:'Filtros compartilháveis via link (estado salvo na URL), facilitando buscas específicas.',prazo:7,complexidade:'baixo',preco:PRECO.baixo,sel:false},
-    {id:3,nome:'Busca por CEP com Autopreenchimento de Endereço',desc:'Preenchimento automático de rua, bairro, cidade e UF ao digitar o CEP.',prazo:3,complexidade:'baixo',preco:PRECO.baixo,sel:false},
-    {id:4,nome:'Upload Múltiplo de Imagens com Drag & Drop',desc:'Envie várias fotos de um anúncio de uma vez, arrastando e soltando.',prazo:7,complexidade:'medio',preco:PRECO.medio,sel:false},
-    {id:5,nome:'Sistema de Notificações Push (Web Push API)',desc:'Notificações no navegador para novos anúncios, mensagens e atualizações.',prazo:14,complexidade:'alto',preco:PRECO.alto,sel:false},
-    {id:6,nome:'Dashboard de Métricas por Anúncio (CTR, Visualizações, Contatos)',desc:'Relatórios de desempenho de cada anúncio para o anunciante.',prazo:14,complexidade:'medio',preco:PRECO.medio,sel:false},
-    {id:7,nome:'Comparador de Anúncios Lado a Lado',desc:'Compare até 3 anúncios simultaneamente em tabela responsiva.',prazo:7,complexidade:'baixo',preco:PRECO.baixo,sel:false},
-    {id:8,nome:'Agendamento de Visitas/Contatos no Anúncio',desc:'O interessado agenda horário de visita ou contato diretamente no anúncio.',prazo:14,complexidade:'medio',preco:PRECO.medio,sel:false},
-    {id:9,nome:'Sistema de Avaliações com Resposta do Anunciante',desc:'Clientes avaliam anunciantes e o anunciante pode responder as avaliações.',prazo:7,complexidade:'baixo',preco:PRECO.baixo,sel:false},
-    {id:10,nome:'Busca Semântica com pgvector',desc:'Busca por significado/intenção, não apenas palavras exatas (ex: "apartamento perto de metrô").',prazo:21,complexidade:'alto',preco:PRECO.alto,sel:false},
-    {id:11,nome:'Mapa Interativo com Leaflet/MapLibre',desc:'Anúncios exibidos em mapa interativo com clustering e geocodificação.',prazo:14,complexidade:'medio',preco:PRECO.medio,sel:false},
-    {id:12,nome:'Sistema de Favoritos/Salvar Anúncios',desc:'Usuário salva anúncios em uma lista de favoritos para acessar depois.',prazo:3,complexidade:'baixo',preco:PRECO.baixo,sel:false},
-    {id:13,nome:'Alertas Personalizados por Busca (Email/Push)',desc:'Receba alertas quando novos anúncios corresponderem aos seus filtros salvos.',prazo:14,complexidade:'medio',preco:PRECO.medio,sel:false},
-    {id:14,nome:'Chat Interno entre Usuário e Anunciante',desc:'Conversa direta entre comprador e vendedor dentro da plataforma.',prazo:21,complexidade:'alto',preco:PRECO.alto,sel:false},
-    {id:15,nome:'Perguntas & Respostas Públicas no Anúncio (Estilo Amazon)',desc:'Dúvidas públicas no anúncio respondidas pelo anunciante ou comunidade.',prazo:7,complexidade:'medio',preco:PRECO.medio,sel:false},
-    {id:16,nome:'Verificação KYC Completa (Documento + Selfie + Comprovante)',desc:'Validação de identidade do anunciante com documento e selfie.',prazo:21,complexidade:'alto',preco:PRECO.alto,sel:false},
-    {id:17,nome:'Score de Confiabilidade da Empresa (0-100)',desc:'Nota de confiança baseada em tempo de cadastro, avaliações e verificação.',prazo:14,complexidade:'medio',preco:PRECO.medio,sel:false},
-    {id:18,nome:'Garantia de Entrega com Escrow (Stripe Connect)',desc:'Pagamento retido até confirmação de entrega, com resolução de disputas.',prazo:28,complexidade:'muitoalto',preco:PRECO.muitoalto,sel:false},
-    {id:19,nome:'Programa de Indicação (Referral)',desc:'Usuários ganham créditos ao indicar novos clientes para a plataforma.',prazo:7,complexidade:'baixo',preco:PRECO.baixo,sel:false},
-    {id:20,nome:'API Pública Documentada (OpenAPI/Swagger)',desc:'Integre a Nexora com outros sistemas via API pública documentada.',prazo:7,complexidade:'baixo',preco:PRECO.baixo,sel:false},
-    {id:21,nome:'Webhooks para Integrações (n8n, Zapier, Make)',desc:'Integre a Nexora com ferramentas de automação via webhooks.',prazo:7,complexidade:'medio',preco:PRECO.medio,sel:false},
-    {id:22,nome:'PWA Completo (Offline, Background Sync, Install Prompt)',desc:'Site instalável como app, funciona offline e sincroniza em segundo plano.',prazo:7,complexidade:'medio',preco:PRECO.medio,sel:false},
-    {id:23,nome:'SEO Técnico Completo (Sitemap, Robots, Schema.org)',desc:'Otimização para mecanismos de busca com dados estruturados.',prazo:7,complexidade:'baixo',preco:PRECO.baixo,sel:false},
-    {id:24,nome:'Internacionalização (i18n) PT/EN/ES',desc:'Plataforma traduzida para português, inglês e espanhol.',prazo:14,complexidade:'medio',preco:PRECO.medio,sel:false},
-    {id:25,nome:'Marketplace de Serviços (Agendamento + Pagamento Integrado)',desc:'Anuncie serviços com agendamento de horário e pagamento integrado na plataforma.',prazo:42,complexidade:'muitoalto',preco:PRECO.muitoalto,sel:false},
-    {id:26,nome:'App Nativo (React Native/Expo)',desc:'Aplicativo nativo para iOS e Android da Nexora nas lojas de aplicativos.',prazo:56,complexidade:'muitoalto',preco:PRECO.muitoalto,sel:false},
-    {id:27,nome:'IA - Criador de Anúncio Assistido (Texto + Imagens)',desc:'Inteligência artificial cria título, descrição e sugere imagens para o anúncio.',prazo:28,complexidade:'alto',preco:PRECO.alto,sel:false},
-    {id:28,nome:'IA - Detecção de Fraude/Spam em Anúncios',desc:'IA identifica automaticamente anúncios suspeitos, fraudulentos ou spam.',prazo:21,complexidade:'alto',preco:PRECO.alto,sel:false}
-  ];
+  data = NEXORA_ITENS.map(it => ({...it, sel:false}));
 }
 let nextId = data.length ? Math.max(...data.map(x=>x.id)) + 1 : data.length + 1;
 
