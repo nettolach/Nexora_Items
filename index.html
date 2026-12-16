@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Avantis | Orçamento de Melhorias</title>
+<title>Nexora | Orçamento de Melhorias</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,45 +15,29 @@
 <div class="container">
   <header>
     <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">🌙</button>
-    <span class="tag">Avantis / Tecnologia</span>
+    <span class="tag">NEXORA / TECNOLOGIA</span>
     <h1>Orçamento de Melhorias</h1>
-    <p class="sub">Proposta preparada por Netto para Felipe &mdash; selecione as funcionalidades desejadas.</p>
-    <a class="admin-link" href="admin.html">Entrar como Admin</a>
+    <p class="sub">Selecione as funcionalidades que deseja contratar para o seu site Nexora.</p>
+    <a class="admin-link" href="admin.html">Entrar como Administrador</a>
   </header>
 
   <div class="card">
-    <h2>✅ Escolha os serviços</h2>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Selecione as melhorias que deseja contratar.</p>
+    <h2>✅ Escolha os servi&ccedil;os</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Marque as melhorias desejadas. O total e o prazo s&atilde;o calculados automaticamente.</p>
     <div id="items" class="empty">Carregando itens...</div>
   </div>
 
-  <div class="card">
-    <h2>➕ Adicionar nova melhoria</h2>
-    <div class="form-group">
-      <label for="inNome">Nome da melhoria</label>
-      <input id="inNome" placeholder="Ex: Layout mobile" maxlength="60">
-    </div>
-    <div class="form-group">
-      <label for="inDesc">Descrição</label>
-      <input id="inDesc" placeholder="Ex: Ajustar interface para celulares" maxlength="120">
-    </div>
-    <div class="row-3">
-      <div class="form-group">
-        <label for="inPreco">Preço (R$)</label>
-        <input id="inPreco" type="number" step="0.01" min="0" placeholder="0,00">
-      </div>
-      <div class="form-group">
-        <label for="inPrazo">Prazo (dias)</label>
-        <input id="inPrazo" type="number" step="1" min="0" placeholder="0">
-      </div>
-      <div class="form-group" style="display:flex;align-items:flex-end;">
-        <button class="btn-add" id="btnAdd">+ Adicionar item</button>
-      </div>
-    </div>
+  <div class="servico-adicional">
+    <label>&#128172; Serviço Adicional</label>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">Tem uma necessidade que n&atilde;o est&aacute; na lista? Solicite um serviço adicional e o valor ser&aacute; tratado diretamente com o desenvolvedor.</p>
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:0;">
+      <input type="checkbox" id="chkAdicional">
+      <span>Incluir "Serviço Adicional" na proposta (Valor a tratar com o desenvolvedor)</span>
+    </label>
   </div>
 
   <div class="totalbar">
-    <div class="count" id="count">0 serviço(s) selecionado(s)</div>
+    <div class="count" id="count">0 servi&ccedil;o(s) selecionado(s)</div>
     <div class="totalrow">
       <span class="lbl">Investimento total</span>
       <span class="val" id="total">R$ <b>0,00</b></span>
@@ -67,8 +51,8 @@
       <button class="btn-outline" id="btnPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>PDF</button>
       <button class="btn-outline" id="btnImg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>Imagem</button>
     </div>
-    <button class="btn-primary" id="btnWhats" disabled>Enviar seleção pelo WhatsApp</button>
-    <p class="note">Os prazos serão somados para formar a previsão geral de entrega. Pagamento após a entrega, conforme acordo via PIX.</p>
+    <button class="btn-primary" id="btnWhats" disabled>Enviar sele&ccedil;&atilde;o pelo WhatsApp</button>
+    <p class="note">Os prazos ser&atilde;o somados para formar a previs&atilde;o geral de entrega. Pagamento ap&oacute;s a entrega, conforme acordo via PIX.</p>
   </div>
 </div>
 

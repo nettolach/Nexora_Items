@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Avantis | Admin</title>
+<title>Nexora | Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,16 +13,16 @@
 <div class="container">
   <header>
     <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">🌙</button>
-    <span class="tag">Avantis / Admin</span>
+    <span class="tag">NEXORA / ADMIN</span>
     <h1>Painel Administrativo</h1>
-    <p class="sub">Gerencie as melhorias do orçamento. Apenas você tem acesso.</p>
-    <a class="admin-link" href="index.html">Voltar ao site público</a>
+    <p class="sub">Gerencie as melhorias do orçamento da Nexora. Apenas voc&ecirc tem acesso.</p>
+    <a class="admin-link" href="index.html">Voltar ao site p&uacute;blico</a>
   </header>
 
   <!-- Login -->
   <div class="card login-card" id="loginForm">
     <div class="login-header">
-      <h2>🔐 Login Admin</h2>
+      <h2>&#128274; Login Admin</h2>
       <p>Informe seus dados para acessar o painel.</p>
     </div>
     <div class="form-row">
@@ -41,30 +41,40 @@
   <!-- Área admin (escondida até logar) -->
   <div class="card admin-area hidden" id="adminArea">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <h2>📦 Melhorias cadastradas</h2>
-      <button class="btn-block" style="width:auto;padding:8px 14px;font-size:13px;" onclick="document.getElementById('inNome').focus()">+ Novo item</button>
+      <h2>&#128204; Melhorias cadastradas</h2>
     </div>
 
     <div class="form-group">
       <label for="inNome">Nome da melhoria</label>
-      <input id="inNome" placeholder="Ex: Layout mobile" maxlength="60">
+      <input id="inNome" placeholder="Ex: Pagina&ccedil;&atilde;o Infinita" maxlength="80">
     </div>
     <div class="form-group">
-      <label for="inDesc">Descrição</label>
-      <input id="inDesc" placeholder="Ex: Ajustar interface para celulares" maxlength="120">
+      <label for="inDesc">Descri&ccedil;&atilde;o (para que serve)</label>
+      <input id="inDesc" placeholder="Ex: Carregamento cont&iacute;nuo de an&uacute;cios..." maxlength="160">
     </div>
     <div class="row-3">
-      <div class="form-group">
-        <label for="inPreco">Preço (R$)</label>
-        <input id="inPreco" type="number" step="0.01" min="0" placeholder="0,00">
-      </div>
       <div class="form-group">
         <label for="inPrazo">Prazo (dias)</label>
         <input id="inPrazo" type="number" step="1" min="0" placeholder="0">
       </div>
+      <div class="form-group">
+        <label for="inComplexidade">Complexidade</label>
+        <select id="inComplexidade" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;background:var(--card);color:var(--text);">
+          <option value="baixo">Baixo (R$ 10-20)</option>
+          <option value="medio" selected>M&eacute;dio (R$ 25-40)</option>
+          <option value="alto">Alto (R$ 45-80)</option>
+          <option value="muitoalto">Muito Alto (R$ 120-200)</option>
+          <option value="adicional">Serviço Adicional (a tratar)</option>
+        </select>
+      </div>
       <div class="form-group" style="display:flex;align-items:flex-end;">
         <button class="btn-add" id="btnAddAdmin">Salvar item</button>
       </div>
+    </div>
+
+    <div id="inPrecoCustomGroup" class="form-group" style="display:none;">
+      <label for="inPrecoCustom">Valor personalizado (R$) — apenas se "Serviço Adicional"</label>
+      <input id="inPrecoCustom" type="number" step="0.01" min="0" placeholder="0,00">
     </div>
 
     <div id="adminList">
@@ -72,7 +82,7 @@
     </div>
 
     <button class="btn-block" id="btnLogout" style="margin-top:18px;background:var(--danger);">Sair</button>
-    <button class="btn-block" id="btnBackPublic" style="margin-top:8px;background:transparent;color:var(--muted);border:1px solid var(--border);">Voltar ao site público</button>
+    <button class="btn-block" id="btnBackPublic" style="margin-top:8px;background:transparent;color:var(--muted);border:1px solid var(--border);">Voltar ao site p&uacute;blico</button>
   </div>
 </div>
 
