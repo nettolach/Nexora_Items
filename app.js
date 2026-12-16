@@ -2,6 +2,8 @@
    CONFIG / DADOS INICIAIS
    ========================= */
 const STORAGE_KEY = 'nexora_itens';
+const STORAGE_VERSION_KEY = 'nexora_data_version';
+const DATA_VERSION = 2; // Incrementar sempre que alterar data.js
 const ADMIN_EMAIL = 'nettolach@gmail.com';
 const ADMIN_PASS = 'NettoLACH';
 
@@ -15,8 +17,11 @@ const PRECO = {
 };
 
 let data = JSON.parse(localStorage.getItem(STORAGE_KEY));
-if(!data || data.length===0){
+const savedVersion = localStorage.getItem(STORAGE_VERSION_KEY);
+if(!data || data.length===0 || savedVersion != DATA_VERSION){
   data = NEXORA_ITENS.map(it => ({...it, sel:false}));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  localStorage.setItem(STORAGE_VERSION_KEY, DATA_VERSION);
 }
 let nextId = data.length ? Math.max(...data.map(x=>x.id)) + 1 : data.length + 1;
 
